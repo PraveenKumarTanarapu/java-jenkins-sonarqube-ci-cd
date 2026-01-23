@@ -27,16 +27,10 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh '''
-                    mvn sonar:sonar \
-                      -Dsonar.projectKey=java-jenkins-sonarqube-ci-cd \
-                      -Dsonar.projectName=Java Jenkins SonarQube CI CD \
-                      -Dsonar.login=$SONAR_TOKEN
-                    '''
+                    sh 'mvn sonar:sonar'
                 }
             }
         }
-    }
 
     post {
         success {
